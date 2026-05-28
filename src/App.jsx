@@ -1,15 +1,18 @@
 import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
 import Headbar from "./components/Headbar";
 import Home from "./pages/Home";
 import ItemPage from "./pages/ItemPage";
 import About from "./pages/About";
 import Collections from "./pages/Collections";
 import Contact from "./pages/Contact";
-
+import CartSidebar from "./components/CartSidebar";
 function App() {
+  const [cartOpen, setCartOpen] = useState(false);
+
   return (
     <div className="app">
-      <Headbar />
+      <Headbar onCartOpen={() => setCartOpen(true)} />
 
       <main className="app-content">
         <Routes>
@@ -20,6 +23,14 @@ function App() {
           <Route path="/about" element={<About />} />
         </Routes>
       </main>
+      {cartOpen && (
+        <div className="cart-overlay" onClick={() => setCartOpen(false)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <CartSidebar onClose={() => setCartOpen(false)} />
+          </div>    
+        </div>
+      )
+      }
     </div>
   );
 }

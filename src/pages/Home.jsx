@@ -1,7 +1,14 @@
 import { Link } from "react-router-dom";
+import { useState }from "react";
 import items from "../data/items";
-
+import ItemCard from "../components/ItemCard";
+import SearchBar from "../components/SearchBar";
 function Home() {
+  const [search, setSearch] = useState("");
+  const filteredItems = items.filter((item) =>
+    item.name.toLowerCase().includes(search.toLowerCase()) ||
+    item.category.toLowerCase().includes(search.toLowerCase())
+  );
   return (
     <main className="page home-page">
       <section className="home-hero">
@@ -22,16 +29,16 @@ function Home() {
         </div>
       </section>
 
-      <section className="product-list">
-        {items.map((item) => (
-          <div key={item.id} className="product-line">
-            <div>{item.name}</div>
-            <div>{item.category}</div>
-            <div>₹{item.price}</div>
-            <div>{item.description}</div>
-          </div>
-        ))}
-      </section>
+      <SearchBar search={search} setSearch={setSearch}/>
+      {filteredItems.length === 0 ? (
+        <div className="empty-state">No items found matching your search.</div>
+      ) : (
+      <section className="item-grid">
+        {filteredItems.map((item) => (
+          <ItemCard key={item.id} item={item} />
+        ))}      
+      </section> 
+      )}
     </main>
   );
 }

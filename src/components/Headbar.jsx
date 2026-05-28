@@ -1,11 +1,16 @@
+import { useTheme } from "../context/ThemeContext";
+import { useCart} from "../context/CartContext";
+import { NavLink } from "react-router-dom";
 const NAV_ITEMS = [
-  { label: "Shop" },
-  { label: "Collections" },
-  { label: "About" },
-  { label: "Contact" },
+  { label: "Shop",        path: "/" },
+  { label: "Collections", path: "/collections" },
+  { label: "About",       path: "/about" },
+  { label: "Contact",     path: "/contact" },
 ];
 
-function Headbar() {
+function Headbar({onCartOpen}) {
+  const {darkMode, toggleTheme}=useTheme();
+  const {itemCount} = useCart();
   return (
     <header className="header">
       <div className="header-brand">
@@ -20,15 +25,26 @@ function Headbar() {
 
       <nav className="header-nav">
         {NAV_ITEMS.map((item) => (
-          <span key={item.label} className="nav-link">
+          <NavLink key={item.label} to={item.path} className="nav-link">
             {item.label}
-          </span>
+          </NavLink>
         ))}
       </nav>
 
       <div className="header-actions">
-        <button type="button" className="btn btn-sm btn-ghost" disabled>
+        <button
+          type="button"
+          className="btn btn-sm btn-ghost"
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+        >
+          {darkMode ? "☀ Light" : "☾ Dark"}
+        </button>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={() => alert("Sign in functionality coming soon!")}>
           Sign In
+        </button>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={onCartOpen}>
+          Cart {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
         </button>
       </div>
     </header>

@@ -1,6 +1,6 @@
 import { useCart } from "../context/CartContext";
 
-export default function CartSidebar() {
+export default function CartSidebar({onClose}) {
   const {
     cartItems,
     itemCount,
@@ -25,6 +25,9 @@ export default function CartSidebar() {
           onClick={clearCart}
         >
           Clear
+        </button>
+        <button className="cart-close-btn" onClick={onClose} >
+          ×
         </button>
       </div>
 
