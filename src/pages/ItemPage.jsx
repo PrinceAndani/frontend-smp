@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import items from "../data/items";
+import RatingWidget from "../components/RatingWidget";
 
 function ItemPage() {
   const { id } = useParams();
@@ -30,7 +31,10 @@ function ItemPage() {
         <hr className="detail-divider" />
 
         <div className="detail-actions">
-          <span className="item-meta">Fast shipping · 30-day returns</span>
+          <RatingWidget />
+          <h2 style={{ fontSize: "20px" }} className="item-meta">
+            Fast shipping · 30-day returns
+          </h2>
         </div>
       </div>
     </main>
