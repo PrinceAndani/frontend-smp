@@ -1303,68 +1303,92 @@ main {
   font-family: "IBM Plex Mono", monospace;
 }
 
-.cart-items {
-  list-style: none;
-  padding: 0 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0.5rem;
-}
-
 .cart-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 0;
+  gap: 0.9rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--border);
+  align-items: center;
 }
 
-.cart-item:last-child {
-  border-bottom: none;
+.cart-item-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-input);
+  flex-shrink: 0;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-content {
+  flex: 1;
+  min-width: 0;
 }
 
 .cart-item-name {
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--text);
-  line-height: 1.35;
+  margin-bottom: 0.25rem;
+}
+
+.cart-item-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item-price {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
 .cart-item-meta {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  font-family: "IBM Plex Mono", monospace;
-  margin-top: 0.2rem;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .cart-item-actions {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .cart-action {
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--bg-input);
-  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 0.95rem;
-  display: grid;
-  place-items: center;
-  transition: background 0.15s, border-color 0.15s;
+  transition: all 0.2s ease;
 }
 
 .cart-action:hover {
-  background: var(--hover-bg);
-  border-color: var(--text-muted);
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
 }
-
 .cart-qty {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.82rem;

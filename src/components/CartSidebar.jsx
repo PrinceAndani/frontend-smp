@@ -1,6 +1,6 @@
 import { useCart } from "../context/CartContext";
 
-export default function CartSidebar({onClose}) {
+export default function CartSidebar({ onClose }) {
   const {
     cartItems,
     itemCount,
@@ -26,7 +26,7 @@ export default function CartSidebar({onClose}) {
         >
           Clear
         </button>
-        <button className="cart-close-btn" onClick={onClose} >
+        <button className="cart-close-btn" onClick={onClose}>
           ×
         </button>
       </div>
@@ -36,30 +36,43 @@ export default function CartSidebar({onClose}) {
           <ul className="cart-items">
             {cartItems.map((item) => (
               <li className="cart-item" key={item.id}>
-                <div>
-                  <p className="cart-item-name">{item.name}</p>
-                  <p className="cart-item-meta">Qty {item.quantity}</p>
+                <div className="cart-item-image">
+                  <img src={item.image} alt={item.name} />
                 </div>
+
+                <div className="cart-item-content">
+                  <p className="cart-item-name">{item.name}</p>
+
+                  <p className="cart-item-desc">
+                    {item.description?.slice(0, 50) ||
+                      "Premium quality product"}
+                  </p>
+
+                  <div className="cart-item-bottom">
+                    <span className="cart-item-price">₹{item.price}</span>
+
+                    <span className="cart-item-meta">Qty {item.quantity}</span>
+                  </div>
+                </div>
+
                 <div className="cart-item-actions">
                   <button
-                    type="button"
                     className="cart-action"
                     onClick={() => updateQuantity(item.id, -1)}
                   >
                     −
                   </button>
+
                   <button
-                    type="button"
                     className="cart-action"
                     onClick={() => updateQuantity(item.id, 1)}
                   >
                     +
                   </button>
+
                   <button
-                    type="button"
                     className="cart-remove"
                     onClick={() => removeFromCart(item.id)}
-                    aria-label={`Remove ${item.name}`}
                   >
                     ×
                   </button>
