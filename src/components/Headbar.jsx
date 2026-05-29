@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { label: "Contact",     path: "/contact" },
 ];
 
-function Headbar({onCartOpen}) {
+function Headbar({onCartOpen, onSignIN, onSignOut, username}) {
   const {darkMode, toggleTheme}=useTheme();
   const {itemCount} = useCart();
   return (
@@ -40,12 +40,22 @@ function Headbar({onCartOpen}) {
         >
           {darkMode ? "☀ Light" : "☾ Dark"}
         </button>
-        <button type="button" className="btn btn-sm btn-ghost" onClick={() => alert("Sign in functionality coming soon!")}>
-          Sign In
-        </button>
         <button type="button" className="btn btn-sm btn-ghost" onClick={onCartOpen}>
           Cart {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
         </button>
+        { username ? (
+            <div className="user-info">
+              <span className="header-username">{username}</span>
+              <button className="btn btn-sm btn-ghost" onClick={onSignOut}>
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <button className="btn btn-sm btn-ghost" onClick={onSignIN}>
+              Sign In
+            </button>
+        )}
+        
       </div>
     </header>
   );

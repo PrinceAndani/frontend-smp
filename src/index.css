@@ -1458,3 +1458,93 @@ main {
   color: var(--text-muted);
   font-family: "IBM Plex Mono", monospace;
 }
+
+.auth-error {
+  font-size: 0.78rem;
+  color: #c0392b;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-username {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.header-username::before {
+  content: "🦕";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #d821648a;
+  color: white;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.user-info .btn {
+  transition: all 0.2s ease;
+}
+
+.user-info .btn:hover {
+  transform: translateY(-1px);
+}
+
+.user-info .btn.btn-ghost {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1px solid #f9a8d4;
+}
+
+.user-info .btn.btn-ghost:hover {
+  background: #fecdd3;
+  color: #9f1239;
+  border-color: #fb7185;
+}
+
+.dark .user-info .btn.btn-ghost {
+  background: rgba(190, 24, 93, 0.18);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+.dark .user-info .btn.btn-ghost:hover {
+  background: rgba(190, 24, 93, 0.3);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.user-info .btn.btn-ghost::before {
+  content: "↩ ";
+  margin-right: 2px;
+}
+
+@media (max-width: 900px) {
+  .user-info {
+    gap: 0.4rem;
+  }
+
+  .header-username {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -7,12 +7,19 @@ import About from "./pages/About";
 import Collections from "./pages/Collections";
 import Contact from "./pages/Contact";
 import CartSidebar from "./components/CartSidebar";
+import SignInPopup from "./components/SignInPopup";
 function App() {
   const [cartOpen, setCartOpen] = useState(false);
-
+  const [signInOpen, setSignInOpen] = useState(false);  
+  const [username, setUsername] = useState(null);
   return (
     <div className="app">
-      <Headbar onCartOpen={() => setCartOpen(true)} />
+      <Headbar 
+        onCartOpen={() => setCartOpen(true)}
+        onSignIN={() => setSignInOpen(true)} 
+        onSignOut={() => setUsername(null)} 
+        username={username}
+      />
 
       <main className="app-content">
         <Routes>
@@ -31,6 +38,15 @@ function App() {
         </div>
       )
       }
+      {signInOpen && (
+        <SignInPopup 
+          onClose={() => setSignInOpen(false)} 
+          onSuccess={(email) => {
+            setUsername(email);
+            setSignInOpen(false);
+          }} 
+        />
+      )}
     </div>
   );
 }
