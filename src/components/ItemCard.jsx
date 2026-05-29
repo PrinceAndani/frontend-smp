@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import RatingWidget from "./RatingWidget";
 function ItemCard({ item }){
     const { addToCart } = useCart();
     return (
@@ -20,16 +21,20 @@ function ItemCard({ item }){
 
             <div className="item-card-footer">
                 <span className="item-card-price">${item.price.toFixed(2)}</span>
-                <button className="btn btn-sm" onClick={() => addToCart(item)}>
-                    Add to Cart
-                </button>
-                <Link to={`/item/${item.id}`} className="item-card-view-link">
-                    <button className="btn btn-sm btn-ghost">
-                        View Details
+                <div className="item-card-actions">
+                    <button className="btn btn-sm" onClick={() => addToCart(item)}>
+                        Add to Cart
                     </button>
-                </Link>
+                    <Link to={`/item/${item.id}`} className="item-card-view-link">
+                        <button className="btn btn-sm btn-ghost">
+                            View Details
+                        </button>
+                    </Link>
+                </div>
+                <div className="item-card-rating">
+                        <RatingWidget />
+                </div>
             </div>
-
         </div>
         
     )
